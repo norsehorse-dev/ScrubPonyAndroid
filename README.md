@@ -37,8 +37,8 @@ app does; it can be replayed later from Settings. The Settings screen carries
 the scrub options (keep orientation, strict), a language picker, links to the
 source and the rest of the tools, and the open-source licenses.
 
-The interface is localised in English, German, Spanish, French, Japanese and
-Brazilian Portuguese, switchable in-app.
+The interface is localised in English, German, Spanish, French, Japanese,
+Brazilian Portuguese and Simplified Chinese, switchable in-app.
 
 ## Formats and limits
 
