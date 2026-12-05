@@ -30,9 +30,10 @@ import com.norsehorse.scrubpony.i18n.SupportedLanguage
 /**
  * Language chooser, presented as a bottom sheet so it floats above whatever
  * the Settings tab is showing without depending on that screen's layout.
- * Picking a language applies it immediately (see LanguageManager); the
- * activity usually recreates itself right after to pick up the new locale,
- * which is why we close the sheet as soon as a row is tapped.
+ * Picking a language applies it immediately (see LanguageManager). On API 33+
+ * the screen changes language in place (MainActivity handles the locale
+ * change itself, see AndroidManifest.xml); on older versions the activity
+ * recreates, which is why the sheet closes as soon as a row is tapped.
  */
 @Composable
 fun LanguagePickerScreen(

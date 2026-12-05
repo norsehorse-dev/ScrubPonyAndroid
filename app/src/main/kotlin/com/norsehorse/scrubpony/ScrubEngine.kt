@@ -49,14 +49,15 @@ class ScrubEngine(private val context: Context) {
      *  when starting a new batch so old scrubbed copies don't accumulate in
      *  the cache indefinitely. */
     fun clearWorkingFiles() {
-        inputDir.listFiles()?.forEach { it.delete() }
-        outputDir.listFiles()?.forEach { it.delete() }
+        inputDir.listFiles()?.forEach { it.deleteRecursively() }
+        outputDir.listFiles()?.forEach { it.deleteRecursively() }
     }
 
     fun scrubOne(uri: Uri, strict: Boolean, keepOrientation: Boolean): ScrubItemResult {
         val resolver = context.contentResolver
-        val displayName = queryDisplayName(resolver, uri) ?: "image-${UUID.randomUUID()}.jpg"
-        val stagedInput = File(inputDir, "${UUID.randomUUID()}-$displayName")
+        val originalName = queryDisplayName(resolver, uri)?.takeIf { it.isNotBlank() }
+        val displayName = originalName ?: OutputNaming.neutralName("jpg")
+        val stagedInput = File(inputDir, UUID.randomUUID().toString())
 
         val staged = try {
             resolver.openInputStream(uri)?.use { input ->
@@ -76,13 +77,14 @@ class ScrubEngine(private val context: Context) {
         // can show what was removed. Read-only and best-effort.
         val meta = MetadataReader.read(stagedInput)
 
-        val baseName = displayName.substringBeforeLast('.', displayName).ifBlank { "photo" }
-        val suffix = UUID.randomUUID().toString().take(8)
-        // The extension has to be a guess before the native side has looked
-        // at the bytes — it renames the output below once the real format is
-        // known, rather than trusting the input's claimed extension the way
-        // the desktop CLI's probe deliberately never does either.
-        val outputFile = File(outputDir, "$baseName-scrubbed-$suffix.jpg")
+        // Every item writes into its own folder under outputs/, so two inputs
+        // with the same name never collide and the copy can carry a plain name
+        // with no suffix. The final name is only chosen once the native side
+        // has looked at the bytes and reported the real format, rather than
+        // trusting the input's claimed extension the way the desktop CLI's
+        // probe deliberately never does either.
+        val itemDir = File(outputDir, UUID.randomUUID().toString()).apply { mkdirs() }
+        val outputFile = File(itemDir, "output")
 
         val raw = NativeScrubber.scrubFile(
             stagedInput.absolutePath,
@@ -94,7 +96,7 @@ class ScrubEngine(private val context: Context) {
         stagedInput.delete()
 
         if (stats.status != NativeScrubber.SP_OK) {
-            outputFile.delete()
+            itemDir.deleteRecursively()
             val unrecognisedFormat = stats.status == NativeScrubber.SP_ERR_NOT_JPEG ||
                 stats.status == NativeScrubber.SP_ERR_NOT_PNG ||
                 stats.status == NativeScrubber.SP_ERR_NOT_WEBP ||
@@ -113,22 +115,19 @@ class ScrubEngine(private val context: Context) {
             return ScrubItemResult(displayName, outcome, message, null, 0, false, false)
         }
 
-        // Now that the native side knows what it actually wrote, rename the
-        // output to match — a PNG named "photo-scrubbed-xxxx.jpg" would still
-        // decode fine (the bytes are what they are), but it is the kind of
-        // mismatch that confuses a gallery app or a person double-checking
-        // the file later.
+        // Now that the native side knows what it actually wrote, give the
+        // copy its name (see OutputNaming): the original name, or a neutral
+        // camera-style one when the original carries a date or is missing.
+        // The extension follows the real format, so a PNG that arrived named
+        // .jpg leaves as .png.
         val ext = when (stats.format) {
             ImageFormat.PNG -> "png"
             ImageFormat.WEBP -> "webp"
             ImageFormat.HEIC -> "heic"
-            ImageFormat.JPEG -> null
+            ImageFormat.JPEG -> "jpg"
         }
-        val finalFile = if (ext != null) {
-            File(outputDir, "$baseName-scrubbed-$suffix.$ext").also { outputFile.renameTo(it) }
-        } else {
-            outputFile
-        }
+        val named = File(itemDir, OutputNaming.outputName(originalName, ext))
+        val finalFile = if (outputFile.renameTo(named)) named else outputFile
         val unit = when (stats.format) {
             ImageFormat.JPEG -> "segment"
             ImageFormat.HEIC -> "item"

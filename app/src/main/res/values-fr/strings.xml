@@ -47,11 +47,14 @@
     <string name="more_pgpony_subtitle">Chiffrement PGP sans ordinateur</string>
     <string name="more_agepony_subtitle">Chiffrement de fichiers moderne avec age</string>
     <string name="more_quorumpony_subtitle">Partage de secret de Shamir, divisez une clé</string>
-    <string name="more_carrierpony_subtitle">Cachez un fichier dans une image</string>
+    <string name="more_carrierpony_subtitle">Messagerie privée et transfert de fichiers, scellés de bout en bout</string>
     <string name="more_burnpony_subtitle">Notes et fichiers qui s\'autodétruisent</string>
     <string name="more_vaultpony_subtitle">Un coffre hors ligne pour vos secrets</string>
     <string name="more_passpony_subtitle">Un générateur de mots de passe fiable</string>
     <string name="more_relaypony_subtitle">Envoyez un fichier direct vers un autre appareil</string>
+    <string name="more_stegpony_subtitle">Cachez un fichier dans une image</string>
+    <string name="more_tappony_subtitle">Touchez un tag NFC et envoyez-le à votre propre serveur</string>
+    <string name="more_hashpony_subtitle">Hachez et vérifiez des fichiers, comme sha256sum</string>
     <string name="settings_app_source">Code source de l\'appli Android</string>
     <string name="settings_core_source">Code source du noyau de nettoyage</string>
 
@@ -118,4 +121,6 @@
     <string name="meta_comment">Commentaire</string>
     <string name="meta_other">Autre</string>
     <string name="bulk_cached">%1$d inchangées, ignorées via le cache</string>
+    <string name="bulk_listing">Recherche des images : %1$d</string>
+    <string name="bulk_limit_note">Ce dossier contient plus de %1$d images. Seules les %1$d premières ont été analysées. Choisissez les sous-dossiers un par un pour traiter le reste.</string>
 </resources>

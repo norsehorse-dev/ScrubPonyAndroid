@@ -12,9 +12,19 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:configChanges="locale|layoutDirection|screenLayout"
             android:label="@string/app_name"
             android:launchMode="singleTask"
             android:theme="@style/Theme.ScrubPony">
+            <!-- configChanges: an in-app language switch arrives as a locale
+                 change. Handling it here means the activity is not torn down
+                 and rebuilt, so the screen changes language in place with no
+                 black flash and the current tab stays put (API 33+). Compose
+                 re-reads its strings from the updated configuration.
+                 screenLayout is listed because the first switch away from
+                 the system language after a cold start reports that bit too,
+                 and without it that one switch still recreated. Same set as
+                 PGPony Android. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

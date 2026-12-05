@@ -33,6 +33,9 @@ object Links {
         PonyApp("VaultPony", R.string.more_vaultpony_subtitle, "https://vaultpony.app"),
         PonyApp("PassPony", R.string.more_passpony_subtitle, "https://passpony.app"),
         PonyApp("RelayPony", R.string.more_relaypony_subtitle, "https://relaypony.app"),
+        PonyApp("StegPony", R.string.more_stegpony_subtitle, "https://stegpony.app"),
+        PonyApp("TapPony", R.string.more_tappony_subtitle, "https://tappony.app"),
+        PonyApp("HashPony", R.string.more_hashpony_subtitle, "https://hashpony.app"),
     )
 }
 

@@ -14,10 +14,10 @@ import java.io.File
  *  original files the user picked or shared in. */
 object SaveExporter {
 
-    /** The output files this app ever produces are named by ScrubEngine
-     *  after the format the native scrubber actually detected (see
-     *  ScrubEngine.scrubOne), so the extension is trustworthy here in a way
-     *  an arbitrary input's extension would not be. */
+    /** The output files this app ever produces get their extension from the
+     *  format the native scrubber actually detected (see ScrubEngine.scrubOne
+     *  and OutputNaming), so the extension is trustworthy here in a way an
+     *  arbitrary input's extension would not be. */
     private fun mimeTypeFor(file: File): String =
         when (file.extension.lowercase()) {
             "png" -> "image/png"

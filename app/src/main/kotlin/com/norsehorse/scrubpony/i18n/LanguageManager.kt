@@ -20,13 +20,22 @@ enum class SupportedLanguage(val tag: String, val nativeName: String) {
     ES("es", "Español"),
     FR("fr", "Français"),
     JA("ja", "日本語"),
-    PT_BR("pt-BR", "Português (Brasil)");
+    PT_BR("pt-BR", "Português (Brasil)"),
+    ZH_HANS("zh-Hans", "简体中文");
 
     companion object {
+        private fun isTraditionalChinese(tag: String): Boolean {
+            val parts = tag.lowercase().split('-', '_').drop(1)
+            return parts.any { it == "hant" || it == "tw" || it == "hk" || it == "mo" }
+        }
+
         fun fromTag(tag: String?): SupportedLanguage {
             if (tag.isNullOrBlank()) return EN
             entries.firstOrNull { it.tag.equals(tag, ignoreCase = true) }?.let { return it }
             val base = tag.substringBefore('-').lowercase()
+            // Only Simplified Chinese ships. Traditional locales would get
+            // English resources from the system, so do not report them as zh-Hans.
+            if (base == "zh" && isTraditionalChinese(tag)) return EN
             return entries.firstOrNull { it.tag.substringBefore('-').lowercase() == base } ?: EN
         }
     }

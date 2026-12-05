@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.norsehorse.scrubpony.BulkCleanViewModel
+import com.norsehorse.scrubpony.BulkFiles
 import com.norsehorse.scrubpony.BulkItem
 import com.norsehorse.scrubpony.BulkState
 import com.norsehorse.scrubpony.FileOutcome
@@ -64,6 +65,11 @@ fun BulkCleanOverlay(vm: BulkCleanViewModel) {
     ) {
         Surface(modifier = Modifier.fillMaxSize(), color = ScrubPonyTheme.background) {
             when (s) {
+                is BulkState.Listing -> Progress(
+                    title = stringResource(R.string.bulk_title),
+                    line = stringResource(R.string.bulk_listing, s.found),
+                    fraction = 0f,
+                )
                 is BulkState.Scanning -> Progress(
                     title = stringResource(R.string.bulk_title),
                     line = stringResource(R.string.bulk_scanning, s.done, s.total),
@@ -74,7 +80,7 @@ fun BulkCleanOverlay(vm: BulkCleanViewModel) {
                     line = stringResource(R.string.bulk_cleaning, s.done, s.total),
                     fraction = frac(s.done, s.total),
                 )
-                is BulkState.Reviewed -> Review(s.items, s.cachedSkips, vm)
+                is BulkState.Reviewed -> Review(s.items, s.cachedSkips, s.limitHit, vm)
                 is BulkState.Done -> DoneView(s.cleaned, s.failed, s.toSubfolder) { vm.close() }
                 BulkState.Idle -> Unit
             }
@@ -105,7 +111,7 @@ private fun Progress(title: String, line: String, fraction: Float) {
 }
 
 @Composable
-private fun Review(items: List<BulkItem>, cachedSkips: Int, vm: BulkCleanViewModel) {
+private fun Review(items: List<BulkItem>, cachedSkips: Int, limitHit: Boolean, vm: BulkCleanViewModel) {
     val dirty = items.count { it.outcome == FileOutcome.SCRUBBED }
     val clean = items.count { it.outcome == FileOutcome.ALREADY_CLEAN }
     val skipped = items.count { it.outcome == FileOutcome.UNSUPPORTED || it.outcome == FileOutcome.FAILED }
@@ -138,6 +144,14 @@ private fun Review(items: List<BulkItem>, cachedSkips: Int, vm: BulkCleanViewMod
                     stringResource(R.string.bulk_cached, cachedSkips),
                     style = MaterialTheme.typography.bodySmall,
                     color = ScrubPonyTheme.dim,
+                )
+            }
+            if (limitHit) {
+                Text(
+                    stringResource(R.string.bulk_limit_note, BulkFiles.SCAN_LIMIT),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ScrubPonyTheme.ink,
+                    modifier = Modifier.padding(top = 6.dp),
                 )
             }
         }

@@ -47,11 +47,14 @@
     <string name="more_pgpony_subtitle">PGP-Verschlüsselung ohne Desktop</string>
     <string name="more_agepony_subtitle">Moderne Dateiverschlüsselung mit age</string>
     <string name="more_quorumpony_subtitle">Shamir Secret Sharing, teile einen Schlüssel</string>
-    <string name="more_carrierpony_subtitle">Verstecke eine Datei in einem Bild</string>
+    <string name="more_carrierpony_subtitle">Private Nachrichten und Dateiübertragung, Ende-zu-Ende versiegelt</string>
     <string name="more_burnpony_subtitle">Notizen und Dateien, die sich selbst zerstören</string>
     <string name="more_vaultpony_subtitle">Ein Offline-Tresor für deine Geheimnisse</string>
     <string name="more_passpony_subtitle">Ein Passwortgenerator, dem du vertrauen kannst</string>
     <string name="more_relaypony_subtitle">Sende eine Datei direkt an ein anderes Gerät</string>
+    <string name="more_stegpony_subtitle">Verstecke eine Datei in einem Bild</string>
+    <string name="more_tappony_subtitle">Tippe einen NFC-Tag an und sende ihn an deinen eigenen Server</string>
+    <string name="more_hashpony_subtitle">Dateien hashen und prüfen, so wie sha256sum</string>
     <string name="settings_app_source">Quellcode der Android-App</string>
     <string name="settings_core_source">Quellcode des Bereinigungskerns</string>
 
@@ -118,4 +121,6 @@
     <string name="meta_comment">Kommentar</string>
     <string name="meta_other">Sonstiges</string>
     <string name="bulk_cached">%1$d unverändert, aus dem Cache übersprungen</string>
+    <string name="bulk_listing">Bilder werden gesucht: %1$d</string>
+    <string name="bulk_limit_note">Dieser Ordner enthält mehr als %1$d Bilder. Nur die ersten %1$d wurden geprüft. Wähle Unterordner einzeln aus, um den Rest zu erfassen.</string>
 </resources>

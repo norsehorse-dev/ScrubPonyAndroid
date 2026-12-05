@@ -47,11 +47,14 @@
     <string name="more_pgpony_subtitle">Cifrado PGP sin ordenador</string>
     <string name="more_agepony_subtitle">Cifrado de archivos moderno con age</string>
     <string name="more_quorumpony_subtitle">Reparto de secretos de Shamir, divide una clave</string>
-    <string name="more_carrierpony_subtitle">Oculta un archivo dentro de una imagen</string>
+    <string name="more_carrierpony_subtitle">Mensajería privada y transferencia de archivos, sellado de extremo a extremo</string>
     <string name="more_burnpony_subtitle">Notas y archivos que se autodestruyen</string>
     <string name="more_vaultpony_subtitle">Una caja fuerte sin conexión para tus secretos</string>
     <string name="more_passpony_subtitle">Un generador de contraseñas en el que confiar</string>
     <string name="more_relaypony_subtitle">Envía un archivo directo a otro dispositivo</string>
+    <string name="more_stegpony_subtitle">Oculta un archivo dentro de una imagen</string>
+    <string name="more_tappony_subtitle">Toca una etiqueta NFC y envíala a tu propio servidor</string>
+    <string name="more_hashpony_subtitle">Calcula y verifica hashes de archivos, como sha256sum</string>
     <string name="settings_app_source">Código de la app de Android</string>
     <string name="settings_core_source">Código del núcleo de limpieza</string>
 
@@ -118,4 +121,6 @@
     <string name="meta_comment">Comentario</string>
     <string name="meta_other">Otro</string>
     <string name="bulk_cached">%1$d sin cambios, omitidas desde la caché</string>
+    <string name="bulk_listing">Buscando imágenes: %1$d</string>
+    <string name="bulk_limit_note">Esta carpeta tiene más de %1$d imágenes. Solo se analizaron las primeras %1$d. Elige las subcarpetas una por una para cubrir el resto.</string>
 </resources>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_target_label">清除元数据</string>
+    <string name="share_chooser_title">分享干净的照片</string>
+
+    <string name="nav_scrub">清除</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="scrub_tagline">留下照片，去掉元数据。</string>
+    <string name="scrub_headline">清除隐藏数据</string>
+    <string name="scrub_pick_hint">GPS、时间戳、设备信息和内嵌缩略图都会被移除。像素保持原样，丝毫不变。</string>
+    <string name="scrub_choose_photos">选择照片</string>
+    <string name="scrub_pick_from_files">从文件中选取</string>
+    <string name="scrub_files_note">照片选择器显示的是你的图库。要选取 HEIC 以及存放在“文件”、“下载”或 SD 卡中的内容，请使用“从文件中选取”。</string>
+    <string name="scrub_working">正在清除</string>
+    <string name="scrub_progress">第 %1$d 个，共 %2$d 个</string>
+    <string name="scrub_save_pictures">保存到“图片”</string>
+    <string name="scrub_save_files">保存到“文件”</string>
+    <string name="scrub_share">分享干净副本</string>
+    <string name="scrub_start_over">重新开始</string>
+    <string name="scrub_results_header">逐个文件</string>
+    <string name="scrub_summary_counts">已清除 %1$d 个，本就干净 %2$d 个，不支持 %3$d 个，失败 %4$d 个</string>
+    <string name="scrub_summary_bytes">已移除 %1$d 字节的元数据</string>
+    <string name="scrub_summary_gps">%1$d 个带有 GPS 坐标</string>
+    <string name="scrub_summary_orientation">%1$d 个保留了正向显示方向</string>
+    <string name="outcome_scrubbed">已清除</string>
+    <string name="outcome_clean">干净</string>
+    <string name="outcome_unsupported">已跳过</string>
+    <string name="outcome_failed">失败</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_how_header">工作原理</string>
+    <string name="settings_how_body">ScrubPony 在你的设备上重写每张照片，丢弃其中记录位置、拍摄时间、相机型号和缩略图的元数据块。图像数据逐字节原样复制，所以得到的照片看起来与原图完全一样。</string>
+    <string name="settings_limits_body">不上传任何内容，也不需要网络。原始文件绝不会被改动：每次清除都会写出一份全新的干净副本。</string>
+
+    <string name="settings_options_header">清除选项</string>
+    <string name="option_keep_orientation">保留方向</string>
+    <string name="option_keep_orientation_sub">如果被移除的元数据是唯一记录旋转方向的地方，则保留照片的正向显示。</string>
+    <string name="option_strict">严格模式</string>
+    <string name="option_strict_sub">同时移除色彩配置文件。在某些应用中颜色可能会有偏差，但留下的信息更少。</string>
+
+    <string name="settings_appearance_header">外观</string>
+    <string name="settings_language">语言</string>
+
+    <string name="settings_more_header">NorseHorse 的更多应用</string>
+    <string name="more_ponyfamily_subtitle">一整套小巧、私密的工具</string>
+    <string name="more_pgpony_subtitle">不用电脑也能进行 PGP 加密</string>
+    <string name="more_agepony_subtitle">使用 age 的现代文件加密</string>
+    <string name="more_quorumpony_subtitle">Shamir 秘密共享，拆分密钥</string>
+    <string name="more_carrierpony_subtitle">私密消息与文件传输，端到端加密</string>
+    <string name="more_burnpony_subtitle">阅后即焚的笔记和文件</string>
+    <string name="more_vaultpony_subtitle">存放机密的离线保险库</string>
+    <string name="more_passpony_subtitle">值得信赖的密码生成器</string>
+    <string name="more_relaypony_subtitle">把文件直接发送到另一台设备</string>
+    <string name="more_stegpony_subtitle">把文件藏进图片里</string>
+    <string name="more_tappony_subtitle">轻触 NFC 标签，把它发送到你自己的服务器</string>
+    <string name="more_hashpony_subtitle">像 sha256sum 一样计算并校验文件哈希</string>
+    <string name="settings_app_source">Android 应用源代码</string>
+    <string name="settings_core_source">清除核心源代码</string>
+
+    <string name="settings_support_header">支持</string>
+    <string name="settings_website">网站</string>
+    <string name="settings_guides">指南</string>
+    <string name="settings_feedback">发送反馈</string>
+    <string name="settings_rate">为 ScrubPony 评分</string>
+    <string name="settings_privacy">隐私政策</string>
+    <string name="settings_terms">条款</string>
+
+    <string name="settings_about_header">关于</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_licenses">开源许可</string>
+    <string name="settings_replay_tour">重新观看引导</string>
+    <string name="settings_family_footer">NorseHorse 出品，Pony 家族的一员。为在你的设备上离线运行而打造。</string>
+
+    <string name="language_sheet_title">语言</string>
+
+    <string name="action_close">关闭</string>
+    <string name="licenses_intro">ScrubPony 基于下列开源项目构建。应用本身及其清除核心同样开源，可从“设置”页面中的链接访问。</string>
+    <string name="licenses_apache_note">Apache License 2.0 的全文见 apache.org/licenses/LICENSE-2.0。</string>
+
+    <string name="onboard_skip">跳过</string>
+    <string name="onboard_next">下一步</string>
+    <string name="onboard_start">开始使用</string>
+    <string name="onboard_welcome_title">留下照片，去掉元数据。</string>
+    <string name="onboard_welcome_body">ScrubPony 会清除照片中的隐藏数据，画面本身原封不动。</string>
+    <string name="onboard_local_title">一切都留在你的设备上</string>
+    <string name="onboard_local_body">清除就在本机离线完成。不上传任何内容，原始文件也绝不会被覆盖。</string>
+    <string name="onboard_formats_title">JPEG、PNG、WebP 和 HEIC</string>
+    <string name="onboard_formats_body">选一张照片，或一次选一整批。ScrubPony 支持常见格式，包括手机相机拍出的 HEIC。</string>
+    <string name="onboard_share_title">随处都能清除</string>
+    <string name="onboard_share_body">从任意应用把照片分享到 ScrubPony，或在这里打开，从图库或“文件”中选取。然后保存或分享干净副本。</string>
+
+    <!-- Bulk folder clean -->
+    <string name="scrub_clean_folder">清理文件夹</string>
+    <string name="bulk_title">清理文件夹</string>
+    <string name="bulk_scanning">正在扫描第 %1$d 个，共 %2$d 个</string>
+    <string name="bulk_cleaning">正在清理第 %1$d 个，共 %2$d 个</string>
+    <string name="bulk_review_summary">%2$d 张图片中有 %1$d 张带有元数据</string>
+    <string name="bulk_review_breakdown">%1$d 张本就干净，%2$d 张已跳过</string>
+    <string name="bulk_none">这里没有需要清理的内容。这些图片不含可移除的元数据。</string>
+    <string name="bulk_replace">原地替换</string>
+    <string name="bulk_replace_note">重写原始文件。像素完全不变，元数据被移除。</string>
+    <string name="bulk_save_copies">保存清理后的副本</string>
+    <string name="bulk_save_copies_note">将副本写入“ScrubPony cleaned”子文件夹。原始文件不受影响。</string>
+    <string name="bulk_files_header">此文件夹中</string>
+    <string name="bulk_done_inplace">已原地清理 %1$d 个文件</string>
+    <string name="bulk_done_subfolder">已保存 %1$d 份清理后的副本</string>
+    <string name="bulk_done_failed">%1$d 个无法写入</string>
+
+    <!-- Removed-metadata detail labels -->
+    <string name="meta_show">移除了什么</string>
+    <string name="meta_hide">隐藏详情</string>
+    <string name="meta_location">位置</string>
+    <string name="meta_date">拍摄日期</string>
+    <string name="meta_camera">相机</string>
+    <string name="meta_lens">镜头</string>
+    <string name="meta_software">软件</string>
+    <string name="meta_artist">作者</string>
+    <string name="meta_copyright">版权</string>
+    <string name="meta_description">描述</string>
+    <string name="meta_comment">备注</string>
+    <string name="meta_other">其他</string>
+    <string name="bulk_cached">%1$d 个未更改，已根据缓存跳过</string>
+    <string name="bulk_listing">正在查找图片：%1$d 张</string>
+    <string name="bulk_limit_note">此文件夹中的图片超过 %1$d 张。只扫描了前 %1$d 张。其余的请逐个选择子文件夹处理。</string>
+</resources>

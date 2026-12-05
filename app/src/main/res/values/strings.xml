@@ -54,11 +54,14 @@
     <string name="more_pgpony_subtitle">PGP encryption without the desktop</string>
     <string name="more_agepony_subtitle">Modern file encryption with age</string>
     <string name="more_quorumpony_subtitle">Shamir secret sharing, split a key</string>
-    <string name="more_carrierpony_subtitle">Hide a file inside an image</string>
+    <string name="more_carrierpony_subtitle">Private messaging and file transfer, sealed end to end</string>
     <string name="more_burnpony_subtitle">Notes and files that self destruct</string>
     <string name="more_vaultpony_subtitle">An offline vault for your secrets</string>
     <string name="more_passpony_subtitle">A password generator you can trust</string>
     <string name="more_relaypony_subtitle">Send a file straight to another device</string>
+    <string name="more_stegpony_subtitle">Hide a file inside an image</string>
+    <string name="more_tappony_subtitle">Tap an NFC tag and send it to your own server</string>
+    <string name="more_hashpony_subtitle">Hash and verify files, the way sha256sum does</string>
     <string name="settings_app_source">Android app source</string>
     <string name="settings_core_source">Scrubbing core source</string>
 
@@ -130,4 +133,6 @@
     <string name="meta_comment">Comment</string>
     <string name="meta_other">Other</string>
     <string name="bulk_cached">%1$d unchanged, skipped from cache</string>
+    <string name="bulk_listing">Finding images: %1$d</string>
+    <string name="bulk_limit_note">This folder has more than %1$d images. Only the first %1$d were scanned. Pick subfolders one at a time to cover the rest.</string>
 </resources>

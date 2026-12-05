@@ -47,11 +47,14 @@
     <string name="more_pgpony_subtitle">Criptografia PGP sem computador</string>
     <string name="more_agepony_subtitle">Criptografia de arquivos moderna com age</string>
     <string name="more_quorumpony_subtitle">Compartilhamento de segredo de Shamir, divida uma chave</string>
-    <string name="more_carrierpony_subtitle">Esconda um arquivo dentro de uma imagem</string>
+    <string name="more_carrierpony_subtitle">Mensagens privadas e transferência de arquivos, seladas de ponta a ponta</string>
     <string name="more_burnpony_subtitle">Notas e arquivos que se autodestroem</string>
     <string name="more_vaultpony_subtitle">Um cofre offline para seus segredos</string>
     <string name="more_passpony_subtitle">Um gerador de senhas em que você pode confiar</string>
     <string name="more_relaypony_subtitle">Envie um arquivo direto para outro aparelho</string>
+    <string name="more_stegpony_subtitle">Esconda um arquivo dentro de uma imagem</string>
+    <string name="more_tappony_subtitle">Toque em uma tag NFC e envie para o seu próprio servidor</string>
+    <string name="more_hashpony_subtitle">Gere e verifique hashes de arquivos, como o sha256sum</string>
     <string name="settings_app_source">Código do app Android</string>
     <string name="settings_core_source">Código do núcleo de limpeza</string>
 
@@ -118,4 +121,6 @@
     <string name="meta_comment">Comentário</string>
     <string name="meta_other">Outro</string>
     <string name="bulk_cached">%1$d sem alterações, ignoradas do cache</string>
+    <string name="bulk_listing">Procurando imagens: %1$d</string>
+    <string name="bulk_limit_note">Esta pasta tem mais de %1$d imagens. Apenas as primeiras %1$d foram analisadas. Escolha as subpastas uma a uma para cobrir o restante.</string>
 </resources>

@@ -7,19 +7,24 @@ import androidx.documentfile.provider.DocumentFile
 import java.io.File
 
 /**
- * One image found under a picked folder tree. The parent is kept so an in-place
- * replace can create its temporary file in the same directory before swapping;
- * size and modified time are captured for the scan cache key so a re-scan can
- * skip files that have not changed.
+ * One image found under a picked folder tree. The parent folder's URI is kept so
+ * an in-place replace can create its temporary file in the same directory before
+ * swapping; size and modified time are captured for the scan cache key so a
+ * re-scan can skip files that have not changed.
  */
 data class TreeImage(
-    val parent: DocumentFile,
-    val file: DocumentFile,
+    val parentUri: Uri,
+    val uri: Uri,
+    val documentId: String,
     val name: String,
     val mime: String,
     val size: Long,
     val modified: Long,
 )
+
+/** What a folder walk found. [limitHit] is true when the tree holds more images
+ *  than the walk is allowed to return, so the caller can say so. */
+data class TreeListing(val images: List<TreeImage>, val limitHit: Boolean)
 
 /**
  * Folder-tree scanning and writing for the bulk clean, all through the Storage
@@ -47,41 +52,92 @@ object BulkFiles {
             else -> "image/jpeg"
         }
 
+    /** The most images one bulk clean takes on. The scan keeps a clean copy of
+     *  every file that carries metadata in the app cache until the user picks
+     *  what to do, so the count has to stay bounded. */
+    const val SCAN_LIMIT = 4000
+
+    private val CHILD_PROJECTION = arrayOf(
+        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+        DocumentsContract.Document.COLUMN_MIME_TYPE,
+        DocumentsContract.Document.COLUMN_SIZE,
+        DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+    )
+
     /**
-     * Walks the tree depth-first and returns every image under it, up to [cap] so
-     * a very large tree cannot make the scan run away. Skips the app's own
+     * Walks the tree depth-first and returns every image under it, up to [cap].
+     * Each folder costs one provider query that returns id, name, type, size and
+     * modified time for all of its children together. Skips the app's own
      * "ScrubPony cleaned" output folder so a re-scan does not pick up copies it
-     * just wrote.
+     * just wrote. [onProgress] gets the running count of images found.
      */
-    fun listImages(context: Context, treeUri: Uri, cap: Int = 4000): List<TreeImage> {
-        val root = DocumentFile.fromTreeUri(context, treeUri) ?: return emptyList()
+    fun listImages(
+        context: Context,
+        treeUri: Uri,
+        cap: Int = SCAN_LIMIT,
+        onProgress: (Int) -> Unit = {},
+    ): TreeListing {
+        val resolver = context.contentResolver
+        val rootId = runCatching { DocumentsContract.getTreeDocumentId(treeUri) }.getOrNull()
+            ?: return TreeListing(emptyList(), false)
         val out = ArrayList<TreeImage>()
-        val stack = ArrayDeque<DocumentFile>()
-        stack.addLast(root)
-        while (stack.isNotEmpty() && out.size < cap) {
-            val dir = stack.removeLast()
-            for (child in dir.listFiles()) {
-                if (out.size >= cap) break
-                if (child.isDirectory) {
-                    if (child.name != CLEANED_DIR) stack.addLast(child)
-                } else {
-                    val name = child.name ?: continue
-                    if (looksLikeImage(name, child.type)) {
-                        out.add(TreeImage(dir, child, name, mimeFor(name), child.length(), child.lastModified()))
+        var limitHit = false
+        val stack = ArrayDeque<String>()
+        stack.addLast(rootId)
+        while (stack.isNotEmpty() && !limitHit) {
+            val dirId = stack.removeLast()
+            val dirUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, dirId)
+            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, dirId)
+            val cursor = runCatching {
+                resolver.query(childrenUri, CHILD_PROJECTION, null, null, null)
+            }.getOrNull() ?: continue
+            try {
+                val idCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                val nameCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
+                val typeCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                val sizeCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_SIZE)
+                val modCol = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_LAST_MODIFIED)
+                if (idCol < 0 || nameCol < 0) continue
+                while (cursor.moveToNext()) {
+                    val id = cursor.getString(idCol) ?: continue
+                    val name = cursor.getString(nameCol) ?: continue
+                    val type = if (typeCol >= 0) cursor.getString(typeCol) else null
+                    if (type == DocumentsContract.Document.MIME_TYPE_DIR) {
+                        if (name != CLEANED_DIR) stack.addLast(id)
+                        continue
                     }
+                    if (!looksLikeImage(name, type)) continue
+                    if (out.size >= cap) {
+                        limitHit = true
+                        break
+                    }
+                    val size = if (sizeCol >= 0 && !cursor.isNull(sizeCol)) cursor.getLong(sizeCol) else 0L
+                    val modified = if (modCol >= 0 && !cursor.isNull(modCol)) cursor.getLong(modCol) else 0L
+                    out.add(
+                        TreeImage(
+                            parentUri = dirUri,
+                            uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, id),
+                            documentId = id,
+                            name = name,
+                            mime = mimeFor(name),
+                            size = size,
+                            modified = modified,
+                        ),
+                    )
+                    if (out.size % 100 == 0) onProgress(out.size)
                 }
+            } finally {
+                cursor.close()
             }
+            onProgress(out.size)
         }
-        return out
+        return TreeListing(out, limitHit)
     }
 
     /** Stable-ish key for the scan cache: the document id plus size and modified
      *  time, so an unchanged file matches on a later scan without being read. */
-    fun cacheKey(img: TreeImage): String {
-        val id = runCatching { DocumentsContract.getDocumentId(img.file.uri) }.getOrNull()
-            ?: img.file.uri.toString()
-        return "$id|${img.size}|${img.modified}"
-    }
+    fun cacheKey(img: TreeImage): String = "${img.documentId}|${img.size}|${img.modified}"
 
     /**
      * Replaces [img] with the cleaned bytes in [src], safely. It writes a temp
@@ -93,23 +149,26 @@ object BulkFiles {
     fun replaceInPlace(context: Context, img: TreeImage, src: File): Boolean {
         val resolver = context.contentResolver
         val tmpName = ".scrubpony-" + System.nanoTime() + "-" + img.name
-        val tmp = img.parent.createFile(img.mime, tmpName) ?: return false
+        val tmpUri = runCatching {
+            DocumentsContract.createDocument(resolver, img.parentUri, img.mime, tmpName)
+        }.getOrNull() ?: return false
+        val dropTmp = { runCatching { DocumentsContract.deleteDocument(resolver, tmpUri) } }
         val wrote = runCatching {
-            resolver.openOutputStream(tmp.uri)?.use { out ->
+            resolver.openOutputStream(tmpUri)?.use { out ->
                 src.inputStream().use { it.copyTo(out) }
             } != null
         }.getOrDefault(false)
         if (!wrote) {
-            runCatching { tmp.delete() }
+            dropTmp()
             return false
         }
-        val deleted = runCatching { img.file.delete() }.getOrDefault(false)
+        val deleted = runCatching { DocumentsContract.deleteDocument(resolver, img.uri) }.getOrDefault(false)
         if (!deleted) {
-            runCatching { tmp.delete() }
+            dropTmp()
             return false
         }
         val renamed = runCatching {
-            DocumentsContract.renameDocument(resolver, tmp.uri, img.name)
+            DocumentsContract.renameDocument(resolver, tmpUri, img.name)
         }.getOrNull()
         return renamed != null
     }

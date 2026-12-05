@@ -20,8 +20,13 @@ import java.io.File
  */
 sealed interface BulkState {
     data object Idle : BulkState
+    data class Listing(val found: Int) : BulkState
     data class Scanning(val done: Int, val total: Int) : BulkState
-    data class Reviewed(val items: List<BulkItem>, val cachedSkips: Int = 0) : BulkState
+    data class Reviewed(
+        val items: List<BulkItem>,
+        val cachedSkips: Int = 0,
+        val limitHit: Boolean = false,
+    ) : BulkState
     data class Cleaning(val done: Int, val total: Int) : BulkState
     data class Done(val cleaned: Int, val failed: Int, val toSubfolder: Boolean) : BulkState
 }
@@ -52,9 +57,12 @@ class BulkCleanViewModel(application: Application) : AndroidViewModel(applicatio
         this.treeUri = treeUri
         viewModelScope.launch {
             engine.clearWorkingFiles()
-            _state.value = BulkState.Scanning(0, 0)
+            _state.value = BulkState.Listing(0)
             val app = getApplication<Application>()
-            val images = withContext(Dispatchers.IO) { BulkFiles.listImages(app, treeUri) }
+            val listing = withContext(Dispatchers.IO) {
+                BulkFiles.listImages(app, treeUri) { found -> _state.value = BulkState.Listing(found) }
+            }
+            val images = listing.images
             _state.value = BulkState.Scanning(0, images.size)
 
             val cache = withContext(Dispatchers.IO) { ScanCache.loadClean(app) }
@@ -67,7 +75,7 @@ class BulkCleanViewModel(application: Application) : AndroidViewModel(applicatio
                     // Known clean and unchanged: skip the read entirely.
                     BulkItem(img, FileOutcome.ALREADY_CLEAN, null, 0)
                 } else {
-                    val r = withContext(Dispatchers.IO) { engine.scrubOne(img.file.uri, strict, keepOrientation) }
+                    val r = withContext(Dispatchers.IO) { engine.scrubOne(img.uri, strict, keepOrientation) }
                     if (r.outcome == FileOutcome.ALREADY_CLEAN) cache.add(key)
                     BulkItem(img, r.outcome, r.outputFile, r.bytesRemoved, r.metadata)
                 }
@@ -85,7 +93,7 @@ class BulkCleanViewModel(application: Application) : AndroidViewModel(applicatio
                     FileOutcome.FAILED -> 3
                 }
             }
-            _state.value = BulkState.Reviewed(sorted, cachedSkips)
+            _state.value = BulkState.Reviewed(sorted, cachedSkips, listing.limitHit)
         }
     }
 
