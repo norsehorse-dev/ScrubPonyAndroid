@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -38,7 +37,6 @@ import androidx.compose.ui.unit.dp
 import com.norsehorse.scrubpony.BatchSummary
 import com.norsehorse.scrubpony.FileOutcome
 import com.norsehorse.scrubpony.R
-import com.norsehorse.scrubpony.metaLabelRes
 import com.norsehorse.scrubpony.ScrubItemResult
 import com.norsehorse.scrubpony.ScrubPonySerifItalic
 import com.norsehorse.scrubpony.ScrubPonyTheme
@@ -312,7 +310,7 @@ private fun ResultRow(result: ScrubItemResult) {
         FileOutcome.UNSUPPORTED -> stringResource(R.string.outcome_unsupported) to ScrubPonyTheme.dim
         FileOutcome.FAILED -> stringResource(R.string.outcome_failed) to ScrubPonyTheme.danger
     }
-    val hasDetails = result.metadata.isNotEmpty()
+    val hasDetails = hasMetaRows(result.metadata)
     var expanded by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier
@@ -343,25 +341,7 @@ private fun ResultRow(result: ScrubItemResult) {
             )
             if (expanded) {
                 Spacer(Modifier.height(8.dp))
-                result.metadata.forEach { field ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                        verticalAlignment = Alignment.Top,
-                    ) {
-                        Text(
-                            field.rawLabel ?: stringResource(metaLabelRes(field.key)),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = ScrubPonyTheme.dim,
-                            modifier = Modifier.width(104.dp),
-                        )
-                        Text(
-                            field.value,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = ScrubPonyTheme.ink,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
+                MetaList(result.metadata)
             }
         }
     }

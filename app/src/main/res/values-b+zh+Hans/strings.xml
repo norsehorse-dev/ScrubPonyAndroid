@@ -50,7 +50,7 @@
     <string name="more_carrierpony_subtitle">私密消息与文件传输，端到端加密</string>
     <string name="more_burnpony_subtitle">阅后即焚的笔记和文件</string>
     <string name="more_vaultpony_subtitle">存放机密的离线保险库</string>
-    <string name="more_passpony_subtitle">值得信赖的密码生成器</string>
+    <string name="more_passpony_subtitle">你的 pass 和 passage 密码库，随身携带</string>
     <string name="more_relaypony_subtitle">把文件直接发送到另一台设备</string>
     <string name="more_stegpony_subtitle">把文件藏进图片里</string>
     <string name="more_tappony_subtitle">轻触 NFC 标签，把它发送到你自己的服务器</string>
@@ -123,4 +123,28 @@
     <string name="bulk_cached">%1$d 个未更改，已根据缓存跳过</string>
     <string name="bulk_listing">正在查找图片：%1$d 张</string>
     <string name="bulk_limit_note">此文件夹中的图片超过 %1$d 张。只扫描了前 %1$d 张。其余的请逐个选择子文件夹处理。</string>
+    <string name="meta_group_capture">拍摄参数</string>
+    <string name="meta_group_embedded">内嵌数据</string>
+    <string name="meta_coordinates">坐标</string>
+    <string name="meta_altitude">海拔</string>
+    <string name="meta_gps_time">GPS 时间</string>
+    <string name="meta_model">型号</string>
+    <string name="meta_body_serial">机身序列号</string>
+    <string name="meta_lens_serial">镜头序列号</string>
+    <string name="meta_exposure">曝光时间</string>
+    <string name="meta_aperture">光圈</string>
+    <string name="meta_focal_length">焦距</string>
+    <string name="meta_flash">闪光灯</string>
+    <string name="meta_flash_fired">已闪光</string>
+    <string name="meta_flash_off">未闪光</string>
+    <string name="meta_orientation">方向</string>
+    <string name="meta_thumbnail">缩略图</string>
+    <string name="meta_xmp">XMP 数据</string>
+    <string name="meta_iptc">IPTC 数据</string>
+    <string name="meta_maker_note">厂商注记</string>
+    <string name="meta_color_profile">色彩配置文件</string>
+    <string name="meta_removed">已移除</string>
+    <string name="meta_no_location">这张照片不含位置信息</string>
+    <string name="meta_no_thumbnail">没有内嵌缩略图</string>
+    <string name="meta_no_xmp_iptc">没有 XMP 或 IPTC 数据</string>
 </resources>

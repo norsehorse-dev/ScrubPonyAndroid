@@ -50,7 +50,7 @@
     <string name="more_carrierpony_subtitle">Private Nachrichten und Dateiübertragung, Ende-zu-Ende versiegelt</string>
     <string name="more_burnpony_subtitle">Notizen und Dateien, die sich selbst zerstören</string>
     <string name="more_vaultpony_subtitle">Ein Offline-Tresor für deine Geheimnisse</string>
-    <string name="more_passpony_subtitle">Ein Passwortgenerator, dem du vertrauen kannst</string>
+    <string name="more_passpony_subtitle">Dein pass- und passage-Speicher, immer dabei</string>
     <string name="more_relaypony_subtitle">Sende eine Datei direkt an ein anderes Gerät</string>
     <string name="more_stegpony_subtitle">Verstecke eine Datei in einem Bild</string>
     <string name="more_tappony_subtitle">Tippe einen NFC-Tag an und sende ihn an deinen eigenen Server</string>
@@ -123,4 +123,28 @@
     <string name="bulk_cached">%1$d unverändert, aus dem Cache übersprungen</string>
     <string name="bulk_listing">Bilder werden gesucht: %1$d</string>
     <string name="bulk_limit_note">Dieser Ordner enthält mehr als %1$d Bilder. Nur die ersten %1$d wurden geprüft. Wähle Unterordner einzeln aus, um den Rest zu erfassen.</string>
+    <string name="meta_group_capture">Aufnahmeeinstellungen</string>
+    <string name="meta_group_embedded">Eingebettete Daten</string>
+    <string name="meta_coordinates">Koordinaten</string>
+    <string name="meta_altitude">Höhe</string>
+    <string name="meta_gps_time">GPS-Zeit</string>
+    <string name="meta_model">Modell</string>
+    <string name="meta_body_serial">Seriennr. Gehäuse</string>
+    <string name="meta_lens_serial">Seriennr. Objektiv</string>
+    <string name="meta_exposure">Belichtung</string>
+    <string name="meta_aperture">Blende</string>
+    <string name="meta_focal_length">Brennweite</string>
+    <string name="meta_flash">Blitz</string>
+    <string name="meta_flash_fired">Ausgelöst</string>
+    <string name="meta_flash_off">Nicht ausgelöst</string>
+    <string name="meta_orientation">Ausrichtung</string>
+    <string name="meta_thumbnail">Vorschaubild</string>
+    <string name="meta_xmp">XMP-Daten</string>
+    <string name="meta_iptc">IPTC-Daten</string>
+    <string name="meta_maker_note">Herstellerdaten</string>
+    <string name="meta_color_profile">Farbprofil</string>
+    <string name="meta_removed">Entfernt</string>
+    <string name="meta_no_location">Kein Standort in diesem Foto</string>
+    <string name="meta_no_thumbnail">Kein eingebettetes Vorschaubild</string>
+    <string name="meta_no_xmp_iptc">Keine XMP- oder IPTC-Daten</string>
 </resources>

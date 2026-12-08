@@ -57,7 +57,7 @@
     <string name="more_carrierpony_subtitle">Private messaging and file transfer, sealed end to end</string>
     <string name="more_burnpony_subtitle">Notes and files that self destruct</string>
     <string name="more_vaultpony_subtitle">An offline vault for your secrets</string>
-    <string name="more_passpony_subtitle">A password generator you can trust</string>
+    <string name="more_passpony_subtitle">Your pass and passage store, in your pocket</string>
     <string name="more_relaypony_subtitle">Send a file straight to another device</string>
     <string name="more_stegpony_subtitle">Hide a file inside an image</string>
     <string name="more_tappony_subtitle">Tap an NFC tag and send it to your own server</string>
@@ -135,4 +135,31 @@
     <string name="bulk_cached">%1$d unchanged, skipped from cache</string>
     <string name="bulk_listing">Finding images: %1$d</string>
     <string name="bulk_limit_note">This folder has more than %1$d images. Only the first %1$d were scanned. Pick subfolders one at a time to cover the rest.</string>
+
+    <!-- Removed-metadata details: groups, more rows, absent lines (1.5.0) -->
+    <string name="meta_iso" translatable="false">ISO</string>
+    <string name="meta_group_capture">Capture settings</string>
+    <string name="meta_group_embedded">Embedded data</string>
+    <string name="meta_coordinates">Coordinates</string>
+    <string name="meta_altitude">Altitude</string>
+    <string name="meta_gps_time">GPS time</string>
+    <string name="meta_model">Model</string>
+    <string name="meta_body_serial">Body serial</string>
+    <string name="meta_lens_serial">Lens serial</string>
+    <string name="meta_exposure">Exposure</string>
+    <string name="meta_aperture">Aperture</string>
+    <string name="meta_focal_length">Focal length</string>
+    <string name="meta_flash">Flash</string>
+    <string name="meta_flash_fired">Fired</string>
+    <string name="meta_flash_off">Did not fire</string>
+    <string name="meta_orientation">Orientation</string>
+    <string name="meta_thumbnail">Thumbnail</string>
+    <string name="meta_xmp">XMP data</string>
+    <string name="meta_iptc">IPTC data</string>
+    <string name="meta_maker_note">Maker note</string>
+    <string name="meta_color_profile">Colour profile</string>
+    <string name="meta_removed">Removed</string>
+    <string name="meta_no_location">No location in this photo</string>
+    <string name="meta_no_thumbnail">No embedded thumbnail</string>
+    <string name="meta_no_xmp_iptc">No XMP or IPTC data</string>
 </resources>

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,7 +43,8 @@ import com.norsehorse.scrubpony.BulkState
 import com.norsehorse.scrubpony.FileOutcome
 import com.norsehorse.scrubpony.R
 import com.norsehorse.scrubpony.ScrubPonyTheme
-import com.norsehorse.scrubpony.metaLabelRes
+import com.norsehorse.scrubpony.ui.MetaList
+import com.norsehorse.scrubpony.ui.hasMetaRows
 
 /**
  * Full-screen overlay for the bulk folder clean. Shows nothing while the view
@@ -219,7 +219,7 @@ private fun FileRow(item: BulkItem) {
         FileOutcome.UNSUPPORTED -> stringResource(R.string.outcome_unsupported) to ScrubPonyTheme.dim
         FileOutcome.FAILED -> stringResource(R.string.outcome_failed) to ScrubPonyTheme.danger
     }
-    val hasDetails = item.metadata.isNotEmpty()
+    val hasDetails = hasMetaRows(item.metadata)
     var expanded by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier
@@ -248,25 +248,7 @@ private fun FileRow(item: BulkItem) {
             )
             if (expanded) {
                 Spacer(Modifier.height(8.dp))
-                item.metadata.forEach { field ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                        verticalAlignment = Alignment.Top,
-                    ) {
-                        Text(
-                            field.rawLabel ?: stringResource(metaLabelRes(field.key)),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = ScrubPonyTheme.dim,
-                            modifier = Modifier.width(104.dp),
-                        )
-                        Text(
-                            field.value,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = ScrubPonyTheme.ink,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
+                MetaList(item.metadata)
             }
         }
     }

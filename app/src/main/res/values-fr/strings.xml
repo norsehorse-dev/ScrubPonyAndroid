@@ -50,7 +50,7 @@
     <string name="more_carrierpony_subtitle">Messagerie privée et transfert de fichiers, scellés de bout en bout</string>
     <string name="more_burnpony_subtitle">Notes et fichiers qui s\'autodétruisent</string>
     <string name="more_vaultpony_subtitle">Un coffre hors ligne pour vos secrets</string>
-    <string name="more_passpony_subtitle">Un générateur de mots de passe fiable</string>
+    <string name="more_passpony_subtitle">Votre coffre pass et passage, dans la poche</string>
     <string name="more_relaypony_subtitle">Envoyez un fichier direct vers un autre appareil</string>
     <string name="more_stegpony_subtitle">Cachez un fichier dans une image</string>
     <string name="more_tappony_subtitle">Touchez un tag NFC et envoyez-le à votre propre serveur</string>
@@ -123,4 +123,28 @@
     <string name="bulk_cached">%1$d inchangées, ignorées via le cache</string>
     <string name="bulk_listing">Recherche des images : %1$d</string>
     <string name="bulk_limit_note">Ce dossier contient plus de %1$d images. Seules les %1$d premières ont été analysées. Choisissez les sous-dossiers un par un pour traiter le reste.</string>
+    <string name="meta_group_capture">Réglages de prise de vue</string>
+    <string name="meta_group_embedded">Données intégrées</string>
+    <string name="meta_coordinates">Coordonnées</string>
+    <string name="meta_altitude">Altitude</string>
+    <string name="meta_gps_time">Heure GPS</string>
+    <string name="meta_model">Modèle</string>
+    <string name="meta_body_serial">N° de série du boîtier</string>
+    <string name="meta_lens_serial">N° de série de l\'objectif</string>
+    <string name="meta_exposure">Exposition</string>
+    <string name="meta_aperture">Ouverture</string>
+    <string name="meta_focal_length">Distance focale</string>
+    <string name="meta_flash">Flash</string>
+    <string name="meta_flash_fired">Déclenché</string>
+    <string name="meta_flash_off">Non déclenché</string>
+    <string name="meta_orientation">Orientation</string>
+    <string name="meta_thumbnail">Miniature</string>
+    <string name="meta_xmp">Données XMP</string>
+    <string name="meta_iptc">Données IPTC</string>
+    <string name="meta_maker_note">Notes du fabricant</string>
+    <string name="meta_color_profile">Profil colorimétrique</string>
+    <string name="meta_removed">Supprimé</string>
+    <string name="meta_no_location">Aucune localisation dans cette photo</string>
+    <string name="meta_no_thumbnail">Aucune miniature intégrée</string>
+    <string name="meta_no_xmp_iptc">Aucune donnée XMP ou IPTC</string>
 </resources>

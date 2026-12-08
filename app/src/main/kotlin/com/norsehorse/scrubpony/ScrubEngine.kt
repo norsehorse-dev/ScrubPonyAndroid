@@ -75,7 +75,7 @@ class ScrubEngine(private val context: Context) {
 
         // Read the original's metadata before the core strips it, so the result
         // can show what was removed. Read-only and best-effort.
-        val meta = MetadataReader.read(stagedInput)
+        val read = MetadataReader.readAll(stagedInput)
 
         // Every item writes into its own folder under outputs/, so two inputs
         // with the same name never collide and the copy can carry a plain name
@@ -140,6 +140,21 @@ class ScrubEngine(private val context: Context) {
             "already clean"
         } else {
             "removed ${stats.dropped} $unit${if (stats.dropped == 1L) "" else "s"}, $removed bytes"
+        }
+
+        // Narrow what the reader found to what this scrub removed. A file the
+        // core dropped nothing from has nothing to list.
+        val meta = if (outcome == FileOutcome.ALREADY_CLEAN) {
+            emptyList()
+        } else {
+            MetaScan.removedOnly(
+                fields = read.fields,
+                strict = strict,
+                format = stats.format,
+                orientationDropped = stats.orientationMatters && !stats.orientationKept,
+                coreSawGps = stats.hasGps,
+                scan = read.scan,
+            )
         }
 
         return ScrubItemResult(displayName, outcome, message, finalFile, removed, stats.hasGps, stats.orientationKept, metadata = meta)
