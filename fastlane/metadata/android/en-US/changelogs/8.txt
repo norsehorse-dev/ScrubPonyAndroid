@@ -1,0 +1,1 @@
+What was removed now lists much more: exposure, aperture, ISO, focal length, flash, altitude, body and lens serial numbers, and whether the photo carried an embedded thumbnail, XMP or IPTC data, or a maker note. Rows are grouped, orientation is listed only when it was actually removed, and the list says when a photo had no location, thumbnail or XMP/IPTC data to begin with.
