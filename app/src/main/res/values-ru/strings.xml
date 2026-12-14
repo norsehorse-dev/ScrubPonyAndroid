@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_target_label">Удалить метаданные</string>
+    <string name="share_chooser_title">Поделиться чистыми фото</string>
+
+    <string name="nav_scrub">Очистка</string>
+    <string name="nav_settings">Настройки</string>
+
+    <string name="scrub_tagline">Фото остаётся. Метаданные уходят.</string>
+    <string name="scrub_headline">Уберите скрытые данные</string>
+    <string name="scrub_pick_hint">GPS, отметки времени, сведения об устройстве и встроенные миниатюры удаляются. Пиксели остаются в точности такими же.</string>
+    <string name="scrub_choose_photos">Выбрать фото</string>
+    <string name="scrub_pick_from_files">Выбрать из Файлов</string>
+    <string name="scrub_files_note">Средство выбора фото показывает вашу галерею. Чтобы добраться до HEIC и всего, что лежит в Файлах, Загрузках или на SD-карте, используйте «Выбрать из Файлов».</string>
+    <string name="scrub_working">Очистка</string>
+    <string name="scrub_progress">%1$d из %2$d</string>
+    <string name="scrub_save_pictures">Сохранить в «Изображения»</string>
+    <string name="scrub_save_files">Сохранить в Файлы</string>
+    <string name="scrub_share">Поделиться чистыми копиями</string>
+    <string name="scrub_start_over">Начать заново</string>
+    <string name="scrub_results_header">По файлам</string>
+    <string name="scrub_summary_counts">Очищено: %1$d, уже чистых: %2$d, не поддерживается: %3$d, ошибок: %4$d</string>
+    <string name="scrub_summary_bytes">Удалено метаданных: %1$d байт</string>
+    <string name="scrub_summary_gps">С координатами GPS: %1$d</string>
+    <string name="scrub_summary_orientation">Сохранили правильную ориентацию: %1$d</string>
+    <string name="outcome_scrubbed">Очищено</string>
+    <string name="outcome_clean">Чисто</string>
+    <string name="outcome_unsupported">Пропущено</string>
+    <string name="outcome_failed">Ошибка</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_how_header">Как это работает</string>
+    <string name="settings_how_body">ScrubPony перезаписывает каждое фото на вашем устройстве, отбрасывая блоки метаданных с местоположением, временем съёмки, моделью камеры и миниатюрами. Данные изображения копируются байт в байт, поэтому на вид снимок остаётся точно таким же.</string>
+    <string name="settings_limits_body">Ничего не загружается в сеть, и сеть не нужна. Оригиналы никогда не изменяются: каждая очистка создаёт новую чистую копию.</string>
+
+    <string name="settings_options_header">Параметры очистки</string>
+    <string name="option_keep_orientation">Сохранять ориентацию</string>
+    <string name="option_keep_orientation_sub">Сохранять правильный поворот, если он был записан только в удалённых метаданных.</string>
+    <string name="option_strict">Строгий режим</string>
+    <string name="option_strict_sub">Также удалять цветовой профиль. В некоторых приложениях цвета могут измениться, но следов останется ещё меньше.</string>
+
+    <string name="settings_appearance_header">Оформление</string>
+    <string name="settings_language">Язык</string>
+
+    <string name="settings_more_header">Ещё от NorseHorse</string>
+    <string name="more_ponyfamily_subtitle">Вся семья небольших приватных инструментов</string>
+    <string name="more_pgpony_subtitle">PGP-шифрование без компьютера</string>
+    <string name="more_agepony_subtitle">Современное шифрование файлов с age</string>
+    <string name="more_quorumpony_subtitle">Разделение секрета по Шамиру: разбейте ключ на части</string>
+    <string name="more_carrierpony_subtitle">Приватные сообщения и передача файлов со сквозным шифрованием</string>
+    <string name="more_burnpony_subtitle">Заметки и файлы, которые самоуничтожаются</string>
+    <string name="more_vaultpony_subtitle">Офлайн-хранилище для ваших секретов</string>
+    <string name="more_passpony_subtitle">Ваше хранилище pass и passage в кармане</string>
+    <string name="more_relaypony_subtitle">Отправьте файл прямо на другое устройство</string>
+    <string name="more_stegpony_subtitle">Спрячьте файл внутри изображения</string>
+    <string name="more_tappony_subtitle">Коснитесь NFC-метки и отправьте её данные на свой сервер</string>
+    <string name="more_hashpony_subtitle">Хеширование и проверка файлов, как в sha256sum</string>
+    <string name="settings_app_source">Исходный код приложения для Android</string>
+    <string name="settings_core_source">Исходный код ядра очистки</string>
+
+    <string name="settings_support_header">Поддержка</string>
+    <string name="settings_website">Сайт</string>
+    <string name="settings_guides">Руководства</string>
+    <string name="settings_feedback">Отправить отзыв</string>
+    <string name="settings_rate">Оценить ScrubPony</string>
+    <string name="settings_privacy">Политика конфиденциальности</string>
+    <string name="settings_terms">Условия использования</string>
+
+    <string name="settings_about_header">О приложении</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_licenses">Лицензии открытого ПО</string>
+    <string name="settings_replay_tour">Показать обзор ещё раз</string>
+    <string name="settings_family_footer">Часть семьи Pony от NorseHorse. Создано для работы офлайн, на вашем устройстве.</string>
+
+    <string name="language_sheet_title">Язык</string>
+
+    <string name="action_close">Закрыть</string>
+    <string name="licenses_intro">ScrubPony построен на перечисленных ниже проектах с открытым исходным кодом. Само приложение и его ядро очистки тоже открыты, ссылки есть на экране настроек.</string>
+    <string name="licenses_apache_note">Текст лицензии Apache License 2.0 доступен на apache.org/licenses/LICENSE-2.0.</string>
+
+    <string name="onboard_skip">Пропустить</string>
+    <string name="onboard_next">Далее</string>
+    <string name="onboard_start">Начать</string>
+    <string name="onboard_welcome_title">Фото остаётся. Метаданные уходят.</string>
+    <string name="onboard_welcome_body">ScrubPony удаляет скрытые данные из ваших фото, не трогая само изображение.</string>
+    <string name="onboard_local_title">Всё остаётся на вашем устройстве</string>
+    <string name="onboard_local_body">Очистка происходит прямо здесь, офлайн. Ничего не загружается в сеть, а исходные файлы никогда не перезаписываются.</string>
+    <string name="onboard_formats_title">JPEG, PNG, WebP и HEIC</string>
+    <string name="onboard_formats_body">Выберите одно фото или сразу несколько. ScrubPony работает с распространёнными форматами, включая HEIC, которые снимает камера вашего телефона.</string>
+    <string name="onboard_share_title">Очищайте откуда угодно</string>
+    <string name="onboard_share_body">Отправьте фото в ScrubPony из любого приложения через «Поделиться» или откройте его здесь и выберите из галереи или Файлов. Затем сохраните чистую копию или поделитесь ей.</string>
+
+    <!-- Bulk folder clean -->
+    <string name="scrub_clean_folder">Очистить папку</string>
+    <string name="bulk_title">Очистить папку</string>
+    <string name="bulk_scanning">Сканирование: %1$d из %2$d</string>
+    <string name="bulk_cleaning">Очистка: %1$d из %2$d</string>
+    <string name="bulk_review_summary">Изображений с метаданными: %1$d из %2$d</string>
+    <string name="bulk_review_breakdown">Уже чистых: %1$d, пропущено: %2$d</string>
+    <string name="bulk_none">Здесь нечего очищать. В этих изображениях нет метаданных для удаления.</string>
+    <string name="bulk_replace">Заменить оригиналы</string>
+    <string name="bulk_replace_note">Перезаписывает оригиналы. Пиксели остаются теми же, метаданные удаляются.</string>
+    <string name="bulk_save_copies">Сохранить очищенные копии</string>
+    <string name="bulk_save_copies_note">Записывает копии в подпапку «ScrubPony cleaned». Оригиналы не затрагиваются.</string>
+    <string name="bulk_files_header">В этой папке</string>
+    <string name="bulk_done_inplace">Очищено файлов на месте: %1$d</string>
+    <string name="bulk_done_subfolder">Сохранено очищенных копий: %1$d</string>
+    <string name="bulk_done_failed">Не удалось записать: %1$d</string>
+
+    <!-- Removed-metadata detail labels -->
+    <string name="meta_show">Что было удалено</string>
+    <string name="meta_hide">Скрыть подробности</string>
+    <string name="meta_location">Местоположение</string>
+    <string name="meta_date">Дата съёмки</string>
+    <string name="meta_camera">Камера</string>
+    <string name="meta_lens">Объектив</string>
+    <string name="meta_software">ПО</string>
+    <string name="meta_artist">Автор</string>
+    <string name="meta_copyright">Авторские права</string>
+    <string name="meta_description">Описание</string>
+    <string name="meta_comment">Комментарий</string>
+    <string name="meta_other">Прочее</string>
+    <string name="bulk_cached">Без изменений, пропущено по кэшу: %1$d</string>
+    <string name="bulk_listing">Поиск изображений: %1$d</string>
+    <string name="bulk_limit_note">В этой папке больше %1$d изображений. Просканированы только первые %1$d. Чтобы охватить остальные, выбирайте подпапки по одной.</string>
+    <string name="meta_group_capture">Параметры съёмки</string>
+    <string name="meta_group_embedded">Встроенные данные</string>
+    <string name="meta_coordinates">Координаты</string>
+    <string name="meta_altitude">Высота</string>
+    <string name="meta_gps_time">Время GPS</string>
+    <string name="meta_model">Модель</string>
+    <string name="meta_body_serial">Серийный номер камеры</string>
+    <string name="meta_lens_serial">Серийный номер объектива</string>
+    <string name="meta_exposure">Выдержка</string>
+    <string name="meta_aperture">Диафрагма</string>
+    <string name="meta_focal_length">Фокусное расстояние</string>
+    <string name="meta_flash">Вспышка</string>
+    <string name="meta_flash_fired">Сработала</string>
+    <string name="meta_flash_off">Не сработала</string>
+    <string name="meta_orientation">Ориентация</string>
+    <string name="meta_thumbnail">Миниатюра</string>
+    <string name="meta_xmp">Данные XMP</string>
+    <string name="meta_iptc">Данные IPTC</string>
+    <string name="meta_maker_note">Заметки производителя (MakerNote)</string>
+    <string name="meta_color_profile">Цветовой профиль</string>
+    <string name="meta_removed">Удалено</string>
+    <string name="meta_no_location">В этом фото нет данных о местоположении</string>
+    <string name="meta_no_thumbnail">Нет встроенной миниатюры</string>
+    <string name="meta_no_xmp_iptc">Нет данных XMP или IPTC</string>
+</resources>

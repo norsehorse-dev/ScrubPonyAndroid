@@ -21,6 +21,7 @@ enum class SupportedLanguage(val tag: String, val nativeName: String) {
     FR("fr", "Français"),
     JA("ja", "日本語"),
     PT_BR("pt-BR", "Português (Brasil)"),
+    RU("ru", "Русский"),
     ZH_HANS("zh-Hans", "简体中文");
 
     companion object {

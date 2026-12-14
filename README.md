@@ -38,7 +38,7 @@ the scrub options (keep orientation, strict), a language picker, links to the
 source and the rest of the tools, and the open-source licenses.
 
 The interface is localised in English, German, Spanish, French, Japanese,
-Brazilian Portuguese and Simplified Chinese, switchable in-app.
+Brazilian Portuguese, Russian and Simplified Chinese, switchable in-app.
 
 ## Formats and limits
 
